@@ -1,6 +1,5 @@
-- **`brute_genius_plan.md` is missing.** I searched all three zips (Trapeze, offline-llm-cpp, agentic-os-book) and it isn't in any of them. The Brute Genius server isn't connected to this chat either.
-- **There is no "Trapeze simulator."** The Trapeze zip is a system prompt, configs and eval scripts, plus `trapeze-nano`, an 848K-parameter toy transformer. Its own README says it isn't a trained LLM.
 
+# Vault 
 A brute-force search also can't prove a model is "the most secure ever built." It can rank candidate designs against a threat model, but the model has to be written down first.
 
 On keeping bad actors out of the weights, encryption and access control work by who holds the keys. They can't filter people by who they are. Locking out hostile state-level adversaries is a real and solvable goal. The design I'd score candidates against:
