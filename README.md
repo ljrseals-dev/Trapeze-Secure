@@ -1,5 +1,4 @@
-
-# Vault 
+# Trapeze Vault 
 
 """trapeze-vault: authenticated, chunked AES-256-GCM encryption for model weight files.
 
