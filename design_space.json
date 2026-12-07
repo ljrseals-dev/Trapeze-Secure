@@ -1,0 +1,53 @@
+{
+  "_note": "ASSUMPTIONS, not measurements. m = estimated probability the option stops that threat on its own (0..1). Edit and re-run. cost: overhead_pct = inference slowdown, ops = operational burden 0-10, complexity = build/maintain burden 0-10, utility_loss = 0-1 share of legitimate use given up.",
+  "threats": {
+    "disk_theft":         {"weight": 0.15, "desc": "Attacker obtains a copy of weight files from disk/backup/object store"},
+    "insider_storage":    {"weight": 0.15, "desc": "Staff or contractor with storage access copies weights"},
+    "host_root":          {"weight": 0.15, "desc": "Attacker gets root on the serving host and reads weights from RAM/VRAM"},
+    "cloud_operator":     {"weight": 0.10, "desc": "Hypervisor/cloud operator or a state actor with provider access reads memory"},
+    "api_extraction":     {"weight": 0.15, "desc": "Query-only attacker distils or extracts the model through the API"},
+    "supply_chain":       {"weight": 0.10, "desc": "Weights are tampered with or swapped before loading"},
+    "coerced_custodian":  {"weight": 0.10, "desc": "One key holder is compelled or bribed to hand over keys"},
+    "leak_attribution":   {"weight": 0.10, "desc": "A leaked copy cannot be traced back to its source"}
+  },
+  "axes": {
+    "cipher": {
+      "none":                       {"conf": {}, "m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "aes256_cbc_noauth":          {"conf": {"disk_theft": 0.90, "insider_storage": 0.85}, "m": {}, "cost": {"overhead_pct": 1, "ops": 1, "complexity": 1, "utility_loss": 0}},
+      "aes256_gcm_chunked":         {"conf": {"disk_theft": 0.99, "insider_storage": 0.98}, "m": {"supply_chain": 0.60}, "cost": {"overhead_pct": 1, "ops": 1, "complexity": 2, "utility_loss": 0}},
+      "aes256_gcm_chunked_keycommit": {"conf": {"disk_theft": 0.99, "insider_storage": 0.98}, "m": {"supply_chain": 0.65}, "cost": {"overhead_pct": 1, "ops": 1, "complexity": 3, "utility_loss": 0}}
+    },
+    "key_custody": {
+      "key_next_to_file":           {"kp": 0.00, "m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "passphrase_scrypt":          {"kp": 0.70, "m": {"coerced_custodian": 0.30}, "cost": {"overhead_pct": 0, "ops": 2, "complexity": 1, "utility_loss": 0}},
+      "cloud_kms":                  {"kp": 0.90, "m": {"cloud_operator": 0.30, "coerced_custodian": 0.20}, "cost": {"overhead_pct": 0, "ops": 3, "complexity": 3, "utility_loss": 0}},
+      "hsm_shamir_2of3":            {"kp": 0.97, "m": {"cloud_operator": 0.60, "coerced_custodian": 0.80}, "cost": {"overhead_pct": 0, "ops": 6, "complexity": 6, "utility_loss": 0}}
+    },
+    "runtime": {
+      "none":                       {"m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "os_hardening":               {"m": {"host_root": 0.30}, "cost": {"overhead_pct": 2, "ops": 2, "complexity": 2, "utility_loss": 0}},
+      "gpu_cc_tee":                 {"m": {"host_root": 0.80, "cloud_operator": 0.75}, "cost": {"overhead_pct": 7, "ops": 4, "complexity": 5, "utility_loss": 0}},
+      "gpu_cc_tee_attested_release": {"m": {"host_root": 0.85, "cloud_operator": 0.85, "supply_chain": 0.30}, "cost": {"overhead_pct": 8, "ops": 6, "complexity": 7, "utility_loss": 0}}
+    },
+    "api": {
+      "open":                       {"m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "authn_ratelimit":            {"m": {"api_extraction": 0.55}, "cost": {"overhead_pct": 1, "ops": 2, "complexity": 2, "utility_loss": 0.02}},
+      "authn_ratelimit_monitoring": {"m": {"api_extraction": 0.75}, "cost": {"overhead_pct": 2, "ops": 4, "complexity": 4, "utility_loss": 0.05}},
+      "no_external_access":         {"m": {"api_extraction": 0.98}, "cost": {"overhead_pct": 0, "ops": 1, "complexity": 1, "utility_loss": 0.60}}
+    },
+    "provenance": {
+      "none":                       {"m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "sha256_manifest":            {"m": {"supply_chain": 0.35}, "cost": {"overhead_pct": 0, "ops": 1, "complexity": 1, "utility_loss": 0}},
+      "signed_manifest_transparency_log": {"m": {"supply_chain": 0.85}, "cost": {"overhead_pct": 0, "ops": 3, "complexity": 4, "utility_loss": 0}}
+    },
+    "leak_trace": {
+      "none":                       {"m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "per_copy_watermark":         {"m": {"leak_attribution": 0.70}, "cost": {"overhead_pct": 0, "ops": 3, "complexity": 5, "utility_loss": 0}}
+    },
+    "governance": {
+      "single_admin":               {"m": {}, "cost": {"overhead_pct": 0, "ops": 0, "complexity": 0, "utility_loss": 0}},
+      "two_person":                 {"m": {"insider_storage": 0.50, "coerced_custodian": 0.40, "leak_attribution": 0.20}, "cost": {"overhead_pct": 0, "ops": 3, "complexity": 2, "utility_loss": 0.01}},
+      "two_person_immutable_audit": {"m": {"insider_storage": 0.60, "coerced_custodian": 0.45, "leak_attribution": 0.50, "supply_chain": 0.20}, "cost": {"overhead_pct": 0, "ops": 4, "complexity": 4, "utility_loss": 0.01}}
+    }
+  }
+}

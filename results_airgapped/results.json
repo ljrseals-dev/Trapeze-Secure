@@ -1,0 +1,366 @@
+{
+  "combinations_total": 4608,
+  "valid": 2304,
+  "feasible": 56,
+  "lam": 0.02,
+  "caps": {
+    "disk_theft": 0.05,
+    "insider_storage": 0.05,
+    "host_root": 0.25,
+    "coerced_custodian": 0.25,
+    "supply_chain": 0.2,
+    "api_extraction": 0.3
+  },
+  "best": {
+    "design": {
+      "cipher": "aes256_gcm_chunked",
+      "key_custody": "hsm_shamir_2of3",
+      "runtime": "gpu_cc_tee_attested_release",
+      "api": "no_external_access",
+      "provenance": "signed_manifest_transparency_log",
+      "leak_trace": "per_copy_watermark",
+      "governance": "two_person_immutable_audit"
+    },
+    "risk": 0.06977900000000002,
+    "cost": 6.360000000000001,
+    "score": 0.19697900000000007,
+    "residual": {
+      "disk_theft": 0.03970000000000007,
+      "insider_storage": 0.01976,
+      "host_root": 0.15000000000000002,
+      "cloud_operator": 0.06000000000000001,
+      "api_extraction": 0.020000000000000018,
+      "supply_chain": 0.033600000000000005,
+      "coerced_custodian": 0.10999999999999999,
+      "leak_attribution": 0.15000000000000002
+    }
+  },
+  "pareto": [
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "none",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.131119,
+      "cost": 4.710000000000001,
+      "score": 0.22531900000000005,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.19999999999999996,
+        "cloud_operator": 0.1,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.182,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.5
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "none",
+        "leak_trace": "none",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.12101900000000002,
+      "cost": 4.960000000000001,
+      "score": 0.22021900000000005,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.19599999999999998,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.5
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "none",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.11597900000000003,
+      "cost": 5.0600000000000005,
+      "score": 0.21717900000000004,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.1456,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.5
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "none",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.11415900000000002,
+      "cost": 5.16,
+      "score": 0.21735900000000002,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.12739999999999999,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.5
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.09611900000000001,
+      "cost": 5.510000000000002,
+      "score": 0.20631900000000003,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.19999999999999996,
+        "cloud_operator": 0.1,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.182,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.15000000000000002
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person"
+      },
+      "risk": 0.09536000000000003,
+      "cost": 5.56,
+      "score": 0.20656000000000002,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.0247,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.182,
+        "coerced_custodian": 0.11999999999999997,
+        "leak_attribution": 0.24000000000000005
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee",
+        "api": "no_external_access",
+        "provenance": "signed_manifest_transparency_log",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person"
+      },
+      "risk": 0.09466000000000001,
+      "cost": 5.61,
+      "score": 0.20686000000000002,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.0247,
+        "host_root": 0.19999999999999996,
+        "cloud_operator": 0.1,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.06000000000000001,
+        "coerced_custodian": 0.11999999999999997,
+        "leak_attribution": 0.24000000000000005
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person"
+      },
+      "risk": 0.09308500000000001,
+      "cost": 5.659999999999999,
+      "score": 0.206285,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.0247,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.15924999999999997,
+        "coerced_custodian": 0.11999999999999997,
+        "leak_attribution": 0.24000000000000005
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "none",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.08601900000000001,
+      "cost": 5.760000000000001,
+      "score": 0.20121900000000004,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.19599999999999998,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.15000000000000002
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.08097900000000002,
+      "cost": 5.86,
+      "score": 0.19817900000000005,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.1456,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.15000000000000002
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "sha256_manifest",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.07915900000000002,
+      "cost": 5.96,
+      "score": 0.198359,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.12739999999999999,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.15000000000000002
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "signed_manifest_transparency_log",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.06977900000000002,
+      "cost": 6.360000000000001,
+      "score": 0.19697900000000007,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.033600000000000005,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.15000000000000002
+      }
+    },
+    {
+      "design": {
+        "cipher": "aes256_gcm_chunked_keycommit",
+        "key_custody": "hsm_shamir_2of3",
+        "runtime": "gpu_cc_tee_attested_release",
+        "api": "no_external_access",
+        "provenance": "signed_manifest_transparency_log",
+        "leak_trace": "per_copy_watermark",
+        "governance": "two_person_immutable_audit"
+      },
+      "risk": 0.06935900000000002,
+      "cost": 6.460000000000001,
+      "score": 0.19855900000000004,
+      "residual": {
+        "disk_theft": 0.03970000000000007,
+        "insider_storage": 0.01976,
+        "host_root": 0.15000000000000002,
+        "cloud_operator": 0.06000000000000001,
+        "api_extraction": 0.020000000000000018,
+        "supply_chain": 0.0294,
+        "coerced_custodian": 0.10999999999999999,
+        "leak_attribution": 0.15000000000000002
+      }
+    }
+  ],
+  "robust_winners": [
+    {
+      "design": {
+        "api": "no_external_access",
+        "cipher": "aes256_gcm_chunked",
+        "governance": "two_person_immutable_audit",
+        "key_custody": "hsm_shamir_2of3",
+        "leak_trace": "per_copy_watermark",
+        "provenance": "signed_manifest_transparency_log",
+        "runtime": "gpu_cc_tee_attested_release"
+      },
+      "win_rate": 1.0
+    }
+  ]
+}
